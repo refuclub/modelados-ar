@@ -12,7 +12,7 @@ La estructura del código y el despliegue están en el [README](README.md).
   https://modelados-ar.vercel.app.
 - **Comprobar el despliegue** después de cada push: descargar el archivo de producción y
   comparar su tamaño con el local.
-- **Originales:** llegan a `~/Desktop/Portal_RA/`, normalmente como `.glb` de unos 20–27 MB. Nunca se modifican: todo se genera aparte y se copia a `models/`.
+- **Originales:** están en `originales/` dentro del proyecto (fuera de git; antes `originales/`), normalmente como `.glb` de unos 20–27 MB. Nunca se modifican: todo se genera aparte y se copia a `models/`.
 - **Antes de dar algo por bueno:**
   - Hacer capturas del preview con Chrome sin ventana (ver «Herramientas»).
   - Medir la caja de la escena y la posición de la figura en Blender.
@@ -21,8 +21,7 @@ La estructura del código y el despliegue están en el [README](README.md).
 - **Caché del navegador:** si el móvil o el navegador muestran una versión anterior, recargar
   sin caché. Si el problema persiste, renombrar el archivo (por eso pasaron de `portal*` a
   `visitante1-3`).
-- **La carpeta del proyecto termina en un espacio** (`Modelados `): las rutas en la terminal
-  van siempre entre comillas.
+- **Carpeta del proyecto:** `~/Proyectos/modelados-ar` (antes `~/Documents/2026/Modelados `).
 
 ## Modelos actuales
 
@@ -52,7 +51,7 @@ Receta (`$S` = carpeta temporal):
 
 ```
 B=/Applications/Blender.app/Contents/MacOS/Blender
-$B -b -P scripts/usd2glb.py -- ~/Desktop/Portal_RA/visitante1_v2.glb $S/a.glb escala=1 elevar=2.5 bucle=Armature duracion=16.6667
+$B -b -P scripts/usd2glb.py -- originales/visitante1_v2.glb $S/a.glb escala=1 elevar=2.5 bucle=Armature duracion=16.6667
 # script puntual: Escena.z -= (2.674 + 5), y un nodo «ancla_delante» con la malla de «ancla» en z = 2·2.674 + 5
 python3 scripts/optimizar_glb.py $S/b.glb 1024 85
 python3 scripts/marcador.py $S/b.glb models/visitante1.glb 0.125 -6.651
@@ -83,7 +82,7 @@ escena.
   escala de 1,0335 y con los pies deslizándose.
 
 ```
-$B -b -P scripts/usd2glb.py -- ~/Desktop/Portal_RA/portal_07.2_gato.glb $S/gato.glb escala=1 \
+$B -b -P scripts/usd2glb.py -- originales/portal_07.2_gato.glb $S/gato.glb escala=1 \
   rotar=GLTF_created_0.001:z:-90 clip=GLTF_created_0.001:gato duracion=18 \
   bucle=GLTF_created_0.001,bola.002,bola,cilindro.005,cilindro.001,cilindro.002,cilindro.003,cilindro,Cylinder.003,Cylinder.001,Sphere.001,Sphere.004
 python3 scripts/optimizar_glb.py $S/gato.glb
