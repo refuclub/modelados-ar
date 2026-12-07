@@ -3,7 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vercel dev",
     "seed": "node --env-file=.env.local scripts/seed.mjs"
   },
   "dependencies": {

@@ -26,6 +26,8 @@ for (const item of local) {
     name: item.name,
     url: blob.url,
     ...(iosBlob ? { iosUrl: iosBlob.url } : {}),
+    ...(item.cameraTarget ? { cameraTarget: item.cameraTarget } : {}),
+    ...(item.cameraOrbit ? { cameraOrbit: item.cameraOrbit } : {}),
     visible: true,
     createdAt: new Date().toISOString(),
   });

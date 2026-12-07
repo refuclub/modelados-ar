@@ -37,6 +37,12 @@ export async function POST(request) {
       if (index === -1) return json({ error: 'Modelo no encontrado' }, 404);
       if (typeof body.name === 'string' && body.name.trim()) models[index].name = body.name.trim();
       if (typeof body.visible === 'boolean') models[index].visible = body.visible;
+      // url: un .glb nuevo para el modelo; se borra el anterior de Blob
+      if (typeof body.url === 'string' && body.url && body.url !== models[index].url) {
+        const previous = models[index].url;
+        models[index].url = body.url;
+        await del(previous).catch((err) => console.error(err));
+      }
       // iosUrl: string para asignar un .usdz, null para quitarlo
       if (body.iosUrl !== undefined) {
         const previous = models[index].iosUrl;

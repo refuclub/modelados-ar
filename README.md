@@ -6,7 +6,8 @@ Funciona en Android (WebXR / Scene Viewer) e iPhone (Quick Look) sin instalar na
 Cómo se preparan los modelos, decisiones tomadas y forma de trabajo: [PROCESO.md](PROCESO.md).
 
 - `/` — intro, menú de modelos, vista 3D y botón «Ver en tu espacio».
-- `/admin.html` — panel para subir, renombrar, ordenar, ocultar y eliminar modelos.
+- `/admin` — panel para subir, renombrar, ordenar, ocultar, cambiar el `.glb`/`.usdz` y eliminar modelos.
+  El menú de la web sale solo de este panel.
 
 ## Estructura
 
@@ -16,8 +17,8 @@ css/ js/                   interfaz (sin build)
 api/models.js              catálogo público (GET)
 api/admin.js               gestión del catálogo (requiere contraseña)
 api/upload.js              tokens de subida directa a Vercel Blob
-lib/catalog.js             lectura/escritura de catalog.json en Blob
-models/                    modelos iniciales + catálogo local de respaldo
+lib/catalog.js             catálogo en Blob: cada cambio es una versión nueva en catalog/ (se guardan 20)
+models/                    copia de respaldo de los modelos (solo se usa si la API no responde)
 scripts/seed.mjs           sube los modelos iniciales a Blob
 scripts/glb2usdz.py        convierte .glb a .usdz con animaciones (Blender)
 scripts/usd2glb.py         prepara una escena .fbx/.usd/.usdc/.glb como .glb centrada y a escala (Blender)
@@ -44,12 +45,14 @@ scripts/marcador.py        añade bajo una figura flotante un anillo en el suelo
    npm run seed
    ```
 
-   (O súbelos a mano desde `/admin.html`.)
+   (O súbelos a mano desde `/admin`.)
 
 ## Probar en local
 
 - Solo interfaz: `python3 -m http.server` y abre `http://localhost:8000`. Usa `models/catalog.json`.
-- Con panel y API: `npx vercel dev` (necesita `.env.local` del paso 6).
+- Con panel y API: `npx vercel dev` (necesita `.env.local` del paso 6). Para no tocar el catálogo de
+  producción: `CATALOG_PATH=catalog-dev.json ADMIN_PASSWORD=<una de prueba> npx vercel dev`.
+  Los archivos .glb/.usdz sí van al mismo Blob que producción.
 
 La RA necesita HTTPS, así que para probarla en el móvil usa la URL de Vercel.
 

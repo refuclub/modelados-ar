@@ -24,13 +24,14 @@ async function fetchList(source) {
   return null;
 }
 
-// El menú junta los modelos del panel (Vercel Blob) con los del repositorio (models/catalog.json).
-// Si un nombre está en los dos, manda el del panel.
+// El menú sale del panel (/admin, catálogo en Vercel Blob). models/catalog.json solo se usa
+// si la API no responde, por ejemplo con un servidor estático en local.
 async function loadCatalog() {
-  const [panel, repo] = await Promise.all([fetchList('/api/models'), fetchList('models/catalog.json')]);
-  if (!panel && !repo) throw new Error('Sin catálogo');
-  const names = new Set((panel || []).map((m) => m.name.toLowerCase()));
-  return [...(panel || []), ...(repo || []).filter((m) => !names.has(m.name.toLowerCase()))];
+  const panel = await fetchList('/api/models');
+  if (panel) return panel;
+  const repo = await fetchList('models/catalog.json');
+  if (!repo) throw new Error('Sin catálogo');
+  return repo;
 }
 
 function show(name) {

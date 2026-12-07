@@ -10,9 +10,11 @@ La estructura del código y el despliegue están en el [README](README.md).
 - **Antes de subir a git, preguntar.** Quien diseña los modelos prueba los cambios en local y en
   el móvil, y solo con su aprobación se hace commit y `git push` a `main`. Vercel publica solo en
   https://modelados-ar.vercel.app.
-- **Comprobar el despliegue** después de cada push: descargar el archivo de producción y
-  comparar su tamaño con el local.
-- **Originales:** están en `originales/` dentro del proyecto (fuera de git; antes `originales/`), normalmente como `.glb` de unos 20–27 MB. Nunca se modifican: todo se genera aparte y se copia a `models/`.
+- **Publicar un modelo:** desde el panel https://modelados-ar.vercel.app/admin («Añadir» o
+  «Cambiar GLB» / «Añadir USDZ»). El menú sale solo del panel; `models/` es una copia de respaldo
+  que conviene mantener al día en git.
+- **Comprobar el despliegue:** descargar el archivo de producción y comparar su tamaño con el local.
+- **Originales:** están en `originales/` dentro del proyecto (fuera de git; antes `~/Desktop/Portal_RA/`), normalmente como `.glb` de unos 20–27 MB. Nunca se modifican: todo se genera aparte y se copia a `models/`.
 - **Antes de dar algo por bueno:**
   - Hacer capturas del preview con Chrome sin ventana (ver «Herramientas»).
   - Medir la caja de la escena y la posición de la figura en Blender.
@@ -27,9 +29,9 @@ La estructura del código y el despliegue están en el [README](README.md).
 
 | Menú | Archivos | Original | En RA |
 |---|---|---|---|
-| Visitante 1 | `models/visitante1.glb` / `.usdz` | `visitante1_v2.glb` | Flota: punto más bajo a 2,5 m; borde delantero a 5 m del punto de colocación |
-| Visitante 2 | `models/visitante2.glb` / `.usdz` | «Portal 07» (preparado antes con otra herramienta) | Flota: punto más bajo a 3 m, sobre el punto de colocación |
-| Visitante 3 | `models/visitante3.glb` / `.usdz` | `portal_07.2_gato.glb` | En el suelo |
+| Modelado 1 | `models/visitante1.glb` / `.usdz` | `visitante1_v2.glb` | Flota: punto más bajo a 2,5 m; borde delantero a 5 m del punto de colocación |
+| Modelado 2 | `models/visitante2.glb` / `.usdz` | «Portal 07» (preparado antes con otra herramienta) | Flota: punto más bajo a 3 m, sobre el punto de colocación |
+| Modelado 3 | `models/visitante3.glb` / `.usdz` | `portal_07.2_gato.glb` | En el suelo |
 
 Decisiones que se mantienen en todos:
 - **Sin nubes:** se quitaron los planos con material `m_nube`.
@@ -40,7 +42,7 @@ Decisiones que se mantienen en todos:
 - **El preview no muestra el hueco bajo las figuras que flotan:** `cameraTarget` y
   `cameraOrbit` de `models/catalog.json` encuadran solo la escena.
 
-### Visitante 1
+### Modelado 1 (antes Visitante 1)
 
 - Figura con animación `idle` (8,3 s) delante de un portal sobre una escalera, y 12 objetos
   animados (16,7 s).
@@ -63,7 +65,7 @@ coloca. Las dos anclas invisibles forman una caja simétrica, y así la escena q
 detrás de ese punto, en vez de encima del móvil. 2,674 m es la mitad de la profundidad de la
 escena.
 
-### Visitante 2
+### Modelado 2 (antes Visitante 2)
 
 - Mujer sentada (8,33 s) con anillos y cilindros.
 - Se partió del `.glb` que ya estaba en el repo y se hizo lo siguiente:
@@ -73,7 +75,7 @@ escena.
   - Se añadió el marcador en `x=0.01 z=0.46`.
 - Su `.usdz` se genera igual que el de Visitante 1: `duracion=120 marcador=4 fps=12`.
 
-### Visitante 3 (gato)
+### Modelado 3 (antes Visitante 3, gato)
 
 - El gato solo se lame la pata, en un bucle de 18 s: el gato 3 veces y los anillos 2.
 - Está girado −90° para que mire al espectador y apoyado sobre la esfera verde.

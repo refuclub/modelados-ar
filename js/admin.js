@@ -9,6 +9,7 @@ const uploadForm = document.getElementById('upload-form');
 const fileInput = document.getElementById('file');
 const iosFileInput = document.getElementById('ios-file');
 const rowIosFileInput = document.getElementById('row-ios-file');
+const rowGlbFileInput = document.getElementById('row-glb-file');
 const nameInput = document.getElementById('name');
 const uploadButton = document.getElementById('upload-button');
 const list = document.getElementById('admin-list');
@@ -69,6 +70,7 @@ function render(models) {
         button('↑', 'Subir en el orden', i === 0, () => act({ action: 'move', id: model.id, direction: 'up' })),
         button('↓', 'Bajar en el orden', i === models.length - 1, () => act({ action: 'move', id: model.id, direction: 'down' })),
         button(model.visible ? 'Ocultar' : 'Mostrar', null, false, () => act({ action: 'update', id: model.id, visible: !model.visible })),
+        button('Cambiar GLB', 'Sustituir el archivo .glb', false, () => pickGlb(model.id)),
         model.iosUrl
           ? button('Quitar USDZ', 'Quitar el archivo .usdz de iPhone', false, () => act({ action: 'update', id: model.id, iosUrl: null }))
           : button('Añadir USDZ', 'Añadir un archivo .usdz para iPhone', false, () => pickUsdz(model.id)),
@@ -123,6 +125,29 @@ rowIosFileInput.addEventListener('change', async () => {
   try {
     const blob = await uploadFile(file, 'model/vnd.usdz+zip', '.usdz');
     await act({ action: 'update', id: usdzTarget, iosUrl: blob.url });
+  } catch (err) {
+    setStatus(panelStatus, err.message, true);
+  }
+});
+
+let glbTarget = null;
+
+function pickGlb(id) {
+  glbTarget = id;
+  rowGlbFileInput.value = '';
+  rowGlbFileInput.click();
+}
+
+rowGlbFileInput.addEventListener('change', async () => {
+  const file = rowGlbFileInput.files[0];
+  if (!file || !glbTarget) return;
+  if (!/\.glb$/i.test(file.name)) {
+    setStatus(panelStatus, 'Selecciona un archivo .glb', true);
+    return;
+  }
+  try {
+    const blob = await uploadFile(file, 'model/gltf-binary', '.glb');
+    await act({ action: 'update', id: glbTarget, url: blob.url });
   } catch (err) {
     setStatus(panelStatus, err.message, true);
   }
