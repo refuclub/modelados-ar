@@ -16,7 +16,7 @@ index.html, admin.html     páginas
 css/ js/                   interfaz (sin build)
 api/models.js              catálogo público (GET)
 api/admin.js               gestión del catálogo (requiere contraseña)
-api/upload.js              tokens de subida directa a Vercel Blob
+api/upload.js              URLs presignadas para subir directo a Vercel Blob
 lib/catalog.js             catálogo en Blob: cada cambio es una versión nueva en catalog/ (se guardan 20)
 models/                    copia de respaldo de los modelos (solo se usa si la API no responde)
 scripts/seed.mjs           sube los modelos iniciales a Blob
@@ -33,7 +33,8 @@ scripts/marcador.py        añade bajo una figura flotante un anillo en el suelo
 1. Sube la carpeta a un repositorio de GitHub.
 2. En Vercel: **Add New → Project**, importa el repo. Framework preset: **Other**. Sin build command.
 3. En el proyecto de Vercel: **Storage → Create → Blob**, con acceso **Public**, y conéctalo al proyecto
-   (crea la variable `BLOB_READ_WRITE_TOKEN`).
+   con credenciales **OIDC** (crea `BLOB_STORE_ID` y `BLOB_WEBHOOK_PUBLIC_KEY`; sin token fijo).
+   Si ya estaba conectado con token: `vercel storage update <store> --auth oidc --yes`.
 4. **Settings → Environment Variables**: añade `ADMIN_PASSWORD` con la contraseña del panel.
 5. Redespliega (Deployments → Redeploy) para que las variables tengan efecto.
 6. Carga los modelos iniciales desde tu ordenador:
@@ -50,7 +51,8 @@ scripts/marcador.py        añade bajo una figura flotante un anillo en el suelo
 ## Probar en local
 
 - Solo interfaz: `python3 -m http.server` y abre `http://localhost:8000`. Usa `models/catalog.json`.
-- Con panel y API: `npx vercel dev` (necesita `.env.local` del paso 6). Para no tocar el catálogo de
+- Con panel y API: `npx vercel dev` (necesita `.env.local` del paso 6; el token OIDC local caduca
+  a las ~12 h: repetir `vercel env pull .env.local --yes`). Para no tocar el catálogo de
   producción: `CATALOG_PATH=catalog-dev.json ADMIN_PASSWORD=<una de prueba> npx vercel dev`.
   Los archivos .glb/.usdz sí van al mismo Blob que producción.
 

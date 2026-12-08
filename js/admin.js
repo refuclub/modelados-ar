@@ -1,4 +1,4 @@
-import { upload } from 'https://cdn.jsdelivr.net/npm/@vercel/blob@2.8.0/dist/client.js/+esm';
+import { uploadPresigned } from 'https://cdn.jsdelivr.net/npm/@vercel/blob@2.8.0/dist/client.js/+esm';
 
 const loginScreen = document.getElementById('login');
 const panelScreen = document.getElementById('panel');
@@ -97,8 +97,16 @@ function button(label, ariaLabel, disabled, onClick, extraClass = '') {
   return b;
 }
 
+// Nombre único (nombre-xxxxxxxx.glb): la subida presignada no añade sufijo y no se puede
+// pisar un archivo que ya existe.
+function uniquePath(name) {
+  const dot = name.lastIndexOf('.');
+  const suffix = crypto.randomUUID().slice(0, 8);
+  return `models/${name.slice(0, dot)}-${suffix}${name.slice(dot)}`;
+}
+
 function uploadFile(file, contentType, label) {
-  return upload(`models/${file.name}`, file, {
+  return uploadPresigned(uniquePath(file.name), file, {
     access: 'public',
     handleUploadUrl: '/api/upload',
     clientPayload: password,

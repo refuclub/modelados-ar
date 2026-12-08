@@ -1,22 +1,31 @@
-import { handleUpload } from '@vercel/blob/client';
+import { issueSignedToken } from '@vercel/blob';
+import { handleUploadPresigned } from '@vercel/blob/client';
 import { isAuthorized, json } from '../lib/catalog.js';
 
-// Emite tokens para que el navegador suba el .glb o .usdz directamente a Blob,
-// sin pasar por el límite de tamaño de las funciones.
+const LIMITS = {
+  allowedContentTypes: ['model/gltf-binary', 'model/vnd.usdz+zip', 'application/octet-stream'],
+  maximumSizeInBytes: 100 * 1024 * 1024,
+};
+
+// Da al navegador una URL presignada para subir el .glb o .usdz directamente a Blob,
+// sin pasar por el límite de tamaño de las funciones. Funciona con credenciales OIDC
+// (BLOB_STORE_ID + token temporal de Vercel), sin token fijo de lectura/escritura.
 export async function POST(request) {
   const body = await request.json();
   try {
-    const result = await handleUpload({
+    const result = await handleUploadPresigned({
       body,
       request,
-      onBeforeGenerateToken: async (pathname, clientPayload) => {
+      getSignedToken: async (pathname, clientPayload) => {
         if (!isAuthorized(clientPayload)) throw new Error('Contraseña incorrecta');
         if (!/\.(glb|usdz)$/i.test(pathname)) throw new Error('Solo se admiten archivos .glb o .usdz');
-        return {
-          allowedContentTypes: ['model/gltf-binary', 'model/vnd.usdz+zip', 'application/octet-stream'],
-          maximumSizeInBytes: 100 * 1024 * 1024,
-          addRandomSuffix: true,
-        };
+        const token = await issueSignedToken({
+          pathname,
+          operations: ['put'],
+          validUntil: Date.now() + 15 * 60 * 1000,
+          ...LIMITS,
+        });
+        return { token, urlOptions: LIMITS };
       },
     });
     return json(result);
