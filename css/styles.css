@@ -329,7 +329,20 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.model-list a:hover .index { color: var(--accent-ink); background: var(--accent); padding-inline: 0.3em; border-radius: 4px; }
+/* Al pasar, número y nombre subrayados en amarillo, como «realidad aumentada» */
+.model-list .index,
+.model-list .name {
+  justify-self: start;
+  padding-inline: 0.06em;
+  transition: background-size 0.25s ease;
+  background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%) no-repeat left / 0 100%;
+}
+
+.model-list a:hover :is(.index, .name),
+.model-list a:focus-visible :is(.index, .name) {
+  color: var(--accent-ink);
+  background-size: 100% 100%;
+}
 
 #menu-status { margin-top: 32px; }
 

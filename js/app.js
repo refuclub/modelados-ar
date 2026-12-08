@@ -70,7 +70,7 @@ function renderMenu() {
     })
   );
   count.textContent = models.length ? String(models.length) : '';
-  menuStatus.textContent = models.length ? '' : 'Todavía no hay modelos disponibles.';
+  menuStatus.textContent = models.length ? '' : 'todavía no hay esculturas disponibles.';
 }
 
 function openModel(id) {
@@ -147,7 +147,7 @@ function fadeOutMarker() {
 mv.addEventListener('load', () => {
   clearTimeout(markerTimer);
   markerTimer = null;
-  if (!mv.canActivateAR) note('Abre esta página en un móvil compatible para verlo en tu espacio.');
+  if (!mv.canActivateAR) note('abre esta página en un móvil compatible para verla en tu espacio.');
 });
 
 mv.addEventListener('ar-status', (e) => {
@@ -155,7 +155,7 @@ mv.addEventListener('ar-status', (e) => {
     markerTimer = setTimeout(fadeOutMarker, MARKER_VISIBLE_MS);
   }
   if (e.detail.status === 'failed') {
-    note('No se pudo detectar el suelo. Prueba con más luz o sobre una superficie con textura.');
+    note('no se pudo detectar el suelo. prueba con más luz o sobre una superficie con textura.');
   }
 });
 
@@ -165,7 +165,7 @@ window.addEventListener('hashchange', () => route());
 try {
   models = await loadCatalog();
 } catch {
-  menuStatus.textContent = 'No se pudo cargar el catálogo.';
+  menuStatus.textContent = 'no se pudo cargar el catálogo.';
 }
 renderMenu();
 route();
