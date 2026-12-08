@@ -5,14 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>Panel · Modelados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <main>
     <section id="login" class="screen">
       <header class="bar">
-        <span>Panel</span>
-        <a href="./" class="muted">Ver web</a>
+        <span class="bar-title">Panel</span>
+        <a href="./" class="chip">Ver web</a>
       </header>
       <form id="login-form" class="admin-form">
         <label class="field">
@@ -20,7 +23,7 @@
           <input id="password" class="input" type="password" autocomplete="current-password" required>
         </label>
         <div>
-          <button class="text-button" type="submit">Entrar</button>
+          <button class="btn" type="submit">Entrar</button>
         </div>
       </form>
       <p id="login-status" class="status" role="status"></p>
@@ -28,10 +31,10 @@
 
     <section id="panel" class="screen" hidden>
       <header class="bar">
-        <span>Panel</span>
+        <span class="bar-title">Panel</span>
         <span class="bar-links">
-          <a href="./" class="muted">Ver web</a>
-          <button id="logout" class="text-button muted" type="button">Salir</button>
+          <a href="./" class="chip">Ver web</a>
+          <button id="logout" class="chip" type="button">Salir</button>
         </span>
       </header>
 
@@ -50,7 +53,7 @@
           <input id="name" class="input" type="text" required>
         </label>
         <div>
-          <button id="upload-button" class="text-button" type="submit">Añadir</button>
+          <button id="upload-button" class="btn" type="submit">Añadir</button>
         </div>
       </form>
 
