@@ -4,7 +4,6 @@ const screens = {
   viewer: document.getElementById('viewer'),
 };
 const list = document.getElementById('list');
-const count = document.getElementById('count');
 const menuStatus = document.getElementById('menu-status');
 const mv = document.getElementById('mv');
 const viewerTitle = document.getElementById('viewer-title');
@@ -41,7 +40,7 @@ function show(name) {
 
 function renderMenu() {
   list.replaceChildren(
-    ...models.map((model, i) => {
+    ...models.map((model) => {
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = `#m/${encodeURIComponent(model.id)}`;
@@ -51,25 +50,28 @@ function renderMenu() {
       thumb.src = model.url;
       thumb.loading = 'lazy';
       thumb.setAttribute('interaction-prompt', 'none');
-      thumb.setAttribute('camera-orbit', model.cameraOrbit || '30deg 75deg auto');
+      // Misma vista de frente con la que arranca el visor (antes 30° girada)
+      thumb.setAttribute('camera-orbit', model.cameraOrbit || '0deg 75deg auto');
       if (model.cameraTarget) thumb.setAttribute('camera-target', model.cameraTarget);
       if (model.cameraOrbit) thumb.setAttribute('min-camera-orbit', 'auto auto 1m');
       thumb.setAttribute('aria-hidden', 'true');
-
-      const index = document.createElement('span');
-      index.className = 'index';
-      index.textContent = String(i + 1).padStart(2, '0');
+      // Sin animación, el gato se ve en su pose de reposo (girado 90°). La miniatura muestra
+      // el primer fotograma de la animación, que es como arranca el visor.
+      thumb.autoplay = true;
+      thumb.addEventListener('load', () => {
+        thumb.pause();
+        thumb.currentTime = 0;
+      }, { once: true });
 
       const name = document.createElement('span');
       name.className = 'name';
       name.textContent = model.name;
 
-      a.append(thumb, index, name);
+      a.append(thumb, name);
       li.append(a);
       return li;
     })
   );
-  count.textContent = models.length ? String(models.length) : '';
   menuStatus.textContent = models.length ? '' : 'todavía no hay esculturas disponibles.';
 }
 
